@@ -41,6 +41,10 @@ spec:
          - name: CURRENCY_SERVICE_ADDR
            value: "currency:7000"
 
+         - name: PRODUCT_CATALOG_SERVICE_ADDR
+           value: "product-catalog:3550"
+
+
          - name: OTEL_EXPORTER_OTLP_ENDPOINT
            value: "http://otel-collector:4317"
         resources:
