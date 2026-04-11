@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: productCatalog
+  name: product-catalog
   labels:
-    app: productCatalog
+    app: product-catalog
 spec:
   selector:
     matchLabels:
-      app: productCatalog
+      app: product-catalog
   template:
     metadata:
       labels:
-        app: productCatalog
+        app: product-catalog
     spec:
       nodeSelector:
         workload: app
-      serviceAccountName: productCatalog
+      serviceAccountName: product-catalog
       terminationGracePeriodSeconds: 5
       securityContext:
         fsGroup: 1000
@@ -57,13 +57,13 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: productCatalog
+  name: product-catalog
   labels:
-    app: productCatalog
+    app: product-catalog
 spec:
   type: ClusterIP
   selector:
-    app: productCatalog
+    app: product-catalog
   ports:
   - name: grpc
     port: 3550
@@ -72,4 +72,4 @@ spec:
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: productCatalog
+  name: product-catalog
