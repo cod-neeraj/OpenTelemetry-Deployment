@@ -33,7 +33,7 @@ spec:
           readOnlyRootFilesystem: true
         image: ghcr.io/open-telemetry/demo:latest-shipping
         ports:
-        - containerPort: 7070
+        - containerPort: 50050
         env:
         - name: VALKEY_ADDR
           value: "valkey-cart:6379"
@@ -47,7 +47,7 @@ spec:
         readinessProbe:
           initialDelaySeconds: 15
           grpc:
-            port: 7070
+            port: 50050
         livenessProbe:
           initialDelaySeconds: 15
           periodSeconds: 10
