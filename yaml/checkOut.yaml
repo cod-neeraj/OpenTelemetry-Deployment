@@ -52,6 +52,9 @@ spec:
 
         - name: CURRENCY_ADDR
           value: "currency:7001"
+
+        - name: EMAIL_ADDR
+          value: "email:6060"
         resources:
           requests:
             cpu: 200m
