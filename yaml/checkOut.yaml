@@ -49,6 +49,9 @@ spec:
 
         - name: PAYMENT_ADDR
           value: "payment:50051"
+
+        - name: CURRENCY_ADDR
+          value: "currency:7001"
         resources:
           requests:
             cpu: 200m
