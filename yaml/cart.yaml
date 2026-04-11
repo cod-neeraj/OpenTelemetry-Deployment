@@ -34,9 +34,9 @@ spec:
         image: ghcr.io/open-telemetry/demo:latest-cart
         ports:
         - containerPort: 7070
-        # env:
-        # - name: REDIS_ADDR
-        #   value: "redis-cart:6379"
+        env:
+        - name: VALKEY_ADDR
+          value: "valkey-cart:6379"
         resources:
           requests:
             cpu: 200m

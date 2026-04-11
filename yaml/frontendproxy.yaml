@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-proxy
+  labels:
+    app: frontend-proxy
+spec:
+  selector:
+    matchLabels:
+      app: frontend-proxy
+  template:
+    metadata:
+      labels:
+        app: frontend-proxy
+      # annotations:
+      #   sidecar.istio.io/rewriteAppHTTPProbers: "true"
+    spec:
+      nodeSelector:
+        workload: app
+      serviceAccountName: frontend-proxy
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: server
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+          image: ghcr.io/open-telemetry/demo:latest-frontend-proxy
+          ports:
+          - containerPort: 10000
+          readinessProbe:
+            initialDelaySeconds: 10
+            httpGet:
+              path: "/_healthz"
+              port: 10000
+              httpHeaders:
+              - name: "Cookie"
+                value: "shop_session-id=x-readiness-probe"
+          livenessProbe:
+            initialDelaySeconds: 10
+            httpGet:
+              path: "/_healthz"
+              port: 10000
+              httpHeaders:
+              - name: "Cookie"
+                value: "shop_session-id=x-liveness-probe"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 300m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-proxy
+  labels:
+    app: frontend-proxy
+spec:
+  type: ClusterIP
+  selector:
+    app: frontend-proxy
+  ports:
+  - name: http
+    port: 80
+    targetPort: 10000
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: frontend-proxy-external
+#   labels:
+#     app: frontend-proxy
+# spec:
+#   type: LoadBalancer
+#   selector:
+#     app: frontend-proxy
+#   ports:
+#   - name: http
+#     port: 80
+#     targetPort: 10000
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: frontend-proxy
