@@ -35,22 +35,6 @@ spec:
           image: ghcr.io/open-telemetry/demo:latest-frontend-proxy
           ports:
           - containerPort: 10000
-          readinessProbe:
-            initialDelaySeconds: 10
-            httpGet:
-              path: "/_healthz"
-              port: 10000
-              httpHeaders:
-              - name: "Cookie"
-                value: "shop_session-id=x-readiness-probe"
-          livenessProbe:
-            initialDelaySeconds: 10
-            httpGet:
-              path: "/_healthz"
-              port: 10000
-              httpHeaders:
-              - name: "Cookie"
-                value: "shop_session-id=x-liveness-probe"
           resources:
             requests:
               cpu: 100m
