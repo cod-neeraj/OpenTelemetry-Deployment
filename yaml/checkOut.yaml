@@ -38,16 +38,16 @@ spec:
         - name: VALKEY_ADDR
           value: "valkey-cart:6379"
 
-        - name: PRODUCT_CATALOG_SERVICE_ADDR
+        - name: PRODUCT_CATALOG_ADDR
           value: "product-catalog:3550"
 
-        - name: CART_SERVICE_ADDR
+        - name: CART_ADDR
           value: "cart:7070"
 
         - name: SHIPPING_ADDR
           value: "shipping:50050"
 
-        - name: PAYMENT_SERVICE_ADDR
+        - name: PAYMENT_ADDR
           value: "payment:50051"
         resources:
           requests:
