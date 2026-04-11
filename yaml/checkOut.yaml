@@ -13,6 +13,8 @@ spec:
       labels:
         app: checkOut
     spec:
+      nodeSelector:
+        workload: app
       serviceAccountName: checkOut
       terminationGracePeriodSeconds: 5
       securityContext:

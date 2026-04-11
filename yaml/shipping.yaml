@@ -13,6 +13,8 @@ spec:
       labels:
         app: shipping
     spec:
+      nodeSelector:
+        workload: app
       serviceAccountName: shipping
       terminationGracePeriodSeconds: 5
       securityContext:

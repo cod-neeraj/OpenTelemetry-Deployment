@@ -13,6 +13,8 @@ spec:
       labels:
         app: productCatalog
     spec:
+      nodeSelector:
+        workload: app
       serviceAccountName: productCatalog
       terminationGracePeriodSeconds: 5
       securityContext:
