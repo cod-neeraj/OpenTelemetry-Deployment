@@ -37,6 +37,9 @@ spec:
         env:
         - name: VALKEY_ADDR
           value: "valkey-currency:6379"
+
+        - name: PORT
+          value: "7000"
         resources:
           requests:
             cpu: 200m
